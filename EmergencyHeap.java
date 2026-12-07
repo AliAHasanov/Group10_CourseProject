@@ -24,10 +24,39 @@ public class EmergencyHeap {
         heap.set(j, temp);
     }
 
-    public boolean outranks(Request a, Request b) {
+    private boolean outranks(Request a, Request b) {
         if (a.urgency != b.urgency) {
             return a.urgency > b.urgency;
         }
         return a.arrival < b.arrival;
+    }
+
+    private void siftUp(int i) {
+        while (i > 0){
+            int p = parent(i);
+            if (outranks(heap.get(i), heap.get(p))) {
+                swap(i, p);
+                i = p;
+            } else {
+                break;
+            }
+        }
+    }
+
+    private void siftDown(int i) {
+        int n = heap.size();
+        while (leftChild(i) < n) {
+            int best = leftChild(i);
+            int r = rightChild(i);
+            if (r < n && outranks(heap.get(r), heap.get(best))) {
+                best = r;
+            }
+            if (outranks(heap.get(best), heap.get(i))) {
+                swap(i, best);
+                i = best;
+            } else {
+                break;
+            }
+        }
     }
 }
