@@ -87,5 +87,28 @@ public class EmergencyHeap {
         return top;
     }
 
+    public boolean remove (String targetId) {
+        if (targetId == null) return false;
+
+        int index = -1;
+
+        for (int i = 0; i < heap.size(); i++) {
+            if (heap.get(i).equals(targetId)) {
+                index = i;
+                break;
+            }
+        }
+
+        if (index == -1) return false;
+        
+        Request last = heap.remove(heap.size() - 1);
+        if (index < heap.size()) {
+            heap.set(index, last);
+            siftUp(index);
+            siftDown(index);
+        }
+        return true;
+
+    }
     
 }
