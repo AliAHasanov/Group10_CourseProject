@@ -5,7 +5,7 @@ public class Dispatcher {
     public static class DispatchException extends RuntimeException { 
         public DispatchException(String m){super(m);} 
     }
-    
+
     public interface PackageLookup {
          boolean exists(String packageId); 
         }
@@ -66,6 +66,22 @@ public class Dispatcher {
 
     public ArrayList<Request> allRequests() { 
         return new ArrayList<>(registry); 
+    }
+
+    // ---------- vehicles ----------
+    public void addVehicle(String id, String loc, boolean canR, boolean canE) {
+        if (id == null || id.isEmpty()) throw fail("Vehicle ID must not be empty");
+        if (!graph.hasVertex(loc)) throw fail("Unknown vertex for vehicle " + id + ": " + loc);
+        if (!vehicles.insert(new Vehicle(id, loc, canR, canE))) throw fail("Duplicate vehicle ID: " + id);
+        log.append("ADD_VEHICLE " + id + " at " + loc);
+    }
+
+    public void removeVehicle(String id) {
+        Vehicle v = vehicles.find(id);
+        if (v == null) throw fail("Unknown vehicle ID: " + id);
+        if (v.busy) throw fail("Cannot remove busy vehicle " + id);
+        vehicles.remove(id);
+        log.append("REMOVE_VEHICLE " + id);
     }
 
 
