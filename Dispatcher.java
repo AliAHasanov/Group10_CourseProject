@@ -110,4 +110,64 @@ public class Dispatcher {
         if (getRequest(id) != null) throw fail("Duplicate request ID: " + id);
         if (!graph.hasVertex(dest)) throw fail("Unknown destination vertex: " + dest);
     }
+
+    // ---------- dispatch ----------
+    public Result dispatch() {
+        Request chosen = null; Vehicle bestV = null; Route bestR = null;
+
+        //1.emergencies in priority order; skipped ones are re-inserted (heap order is a total order, so their relative pending order is unchanged)
+        ArrayList<Request> skipped = new ArrayList<>();
+        while (!emergency.isEmpty()) {
+            Request r = emergency.extractMax();
+            Vehicle[] vv = new Vehicle[1]; Route[] rr = new Route[1];
+            if (pickVehicle(r, vv, rr)) { 
+                chosen = r; 
+                bestV = vv[0]; 
+                bestR = rr[0]; 
+                break; 
+            }
+            skipped.add(r);
+        }
+        for (Request s : skipped) emergency.insert(s);
+
+        //2.otherwise earliest-arriving serviceable routine (queue order untouched for skipped ones)
+        if (chosen == null) {
+            for (RoutineQueue.Node n = routine.first(); n != null; n = n.next) {
+                Vehicle[] vv = new Vehicle[1]; Route[] rr = new Route[1];
+                if (pickVehicle(n.r, vv, rr)) { 
+                    chosen = n.r; bestV = vv[0]; 
+                    bestR = rr[0]; 
+                    routine.remove(chosen.id); 
+                    break; 
+                }
+            }
+        }
+
+        if (chosen == null) {
+            String msg = "No assignment possible";
+            log.append("DISPATCH none (" + msg + ")");
+            return new Result(false, null, null, null, msg);
+        }
+        chosen.state = Request.State.ASSIGNED; 
+        chosen.assignedVehicleId = bestV.id;
+        bestV.busy = true; 
+        bestV.currentRequestId = chosen.id;
+        String msg = "Assigned " + chosen.id + " to " + bestV.id + " via " + bestR;
+        log.append("DISPATCH " + msg);
+        return new Result(true, chosen, bestV, bestR, msg);
+    }
+
+    private boolean pickVehicle(Request r, Vehicle[] outV, Route[] outR) {
+        for (VehicleList.Node n = vehicles.first(); n != null; n = n.next) {
+            Vehicle v = n.v;
+            if (v.busy || !v.eligibleFor(r.type)) continue;
+            Route rt = graph.shortestPath(v.location, r.destination);
+            if (!rt.reachable) continue;
+            if (outV[0] == null || rt.cost < outR[0].cost || (rt.cost == outR[0].cost && v.id.compareTo(outV[0].id) < 0)) {
+                outV[0] = v; outR[0] = rt;
+            }
+        }
+        return outV[0] != null;
+    }
+
 }
