@@ -23,4 +23,11 @@ public class EmergencyHeap {
         heap.set(i, heap.get(j));
         heap.set(j, temp);
     }
+
+    public boolean outranks(Request a, Request b) {
+        if (a.urgency != b.urgency) {
+            return a.urgency > b.urgency;
+        }
+        return a.arrival < b.arrival;
+    }
 }
