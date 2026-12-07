@@ -59,4 +59,33 @@ public class EmergencyHeap {
             }
         }
     }
+
+    public boolean isEmpty() {
+        return heap.isEmpty();
+    }
+
+    public int size() {
+        return heap.size();
+    }
+
+    public void insert(Request request) {
+        if (request == null) {
+            return;
+        }
+        heap.add(request);
+        siftUp(heap.size() - 1);
+    }
+
+    public Request ExtractMax() {
+        if (heap.isEmpty()) return null;
+        Request top = heap.get(0);
+        Request last = heap.remove(heap.size() - 1);
+        if (!heap.isEmpty()) {
+            heap.set(0, last);
+            siftDown(0);
+        }
+        return top;
+    }
+
+    
 }
