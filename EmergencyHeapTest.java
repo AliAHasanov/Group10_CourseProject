@@ -24,6 +24,15 @@ public class EmergencyHeapTest {
         check("Empty peek returns null", heap.peek() == null);
         check("Empty extractMax returns null", heap.ExtractMax() == null);
         check("Empty remove returns false", !heap.remove("E1"));
-        
+
+        // 2 - single element insert and extract tests
+        Request e1 = emergency("E1",  "D", 5, 1);
+        heap.insert(e1);
+        check("Single element size is 1", heap.size() == 1);
+        check("Peeking the single element returns E1", heap.peek().equals(e1));
+        check("Extracting the max returns E1 too", heap.ExtractMax().equals(e1));
+        check("Heap would be empty after extraction", heap.isEmpty());
+
+        // 3 - equal urgency, FIFO, but different arrival
     }
 }
