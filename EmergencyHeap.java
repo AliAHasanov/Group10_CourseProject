@@ -71,6 +71,11 @@ public class EmergencyHeap {
         return heap.size();
     }
 
+    public Request peek() {
+        if(heap.isEmpty()) return null;
+        return heap.get(0);
+    }
+
     public void insert(Request request) {
         if (request == null) {
             return;
