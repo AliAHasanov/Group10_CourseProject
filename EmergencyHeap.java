@@ -2,11 +2,11 @@ import java.util.ArrayList;
 
 public class EmergencyHeap {
     private ArrayList<Request> heap = new ArrayList<>();
-
+    //constructor for the heap
     public EmergencyHeap() {
         this.heap = new ArrayList<>();
     }
-
+    //parent, left child, right child
     private int parent(int i) {
         return (i - 1) / 2;
     }
@@ -18,19 +18,22 @@ public class EmergencyHeap {
     private int rightChild(int i) {
         return 2 * i + 2;
     }
+    //till here
+
+    //swap method
     private void swap(int i, int j) {
         Request temp = heap.get(i);
         heap.set(i, heap.get(j));
         heap.set(j, temp);
     }
-
+    //if one request has a higher priority, they will be ranked higher
     private boolean outranks(Request a, Request b) {
         if (a.urgency != b.urgency) {
             return a.urgency > b.urgency;
         }
         return a.arrival < b.arrival;
     }
-
+    //siftUp and siftDown methods to keep the priority
     private void siftUp(int i) {
         while (i > 0){
             int p = parent(i);
