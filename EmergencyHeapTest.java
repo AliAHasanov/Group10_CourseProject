@@ -46,5 +46,19 @@ public class EmergencyHeapTest {
         check("Third one is E3", heap.ExtractMax().id.equals("E3"));
         check("Last element is going to be E4", heap.ExtractMax().id.equals("E4"));
 
+        // 4 - mixed urgency and times tests
+        heap.insert(emergency("E1", "A", 2, 1));
+        heap.insert(emergency("E2", "B", 5, 2));
+        heap.insert(emergency("E3", "C", 5, 3));
+        heap.insert(emergency("E4", "D", 4, 4));
+        heap.insert(emergency("E5", "E", 5, 5));
+
+        check("Mixed urgency, first is E2 (u = 5, arr = 2", heap.ExtractMax().id.equals("E2"));
+        check("Mixed urgency, second is E3 (u = 5, arr = 3", heap.ExtractMax().id.equals("E3"));
+        check("Mixed urgency, third is E5 (u = 5, arr = 5", heap.ExtractMax().id.equals("E5"));
+        check("Mixed urgency, the fourth one is E4 (u = 4, arr = 4", heap.ExtractMax().id.equals("E4"));
+        check("Mixed urgency, last one is E1 (u = 2, arr = 1", heap.ExtractMax().id.equals("E1"));
+        
+
     }
 }
