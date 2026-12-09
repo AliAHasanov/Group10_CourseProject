@@ -75,5 +75,29 @@ public class EmergencyHeapTest {
         check("After mid-remove 4th is E4", heap.ExtractMax().id.equals("E4"));
         check("After mid-remove 5th is E5", heap.ExtractMax().id.equals("E5"));
 
+        // 6 - unservicable bypass, rount trip
+        heap.insert(emergency("E1", "A", 5, 1));
+        heap.insert(emergency("E2", "B", 5, 2));
+        heap.insert(emergency("E3", "C", 4, 3));
+
+        ArrayList<Request> skippedElements = new ArrayList<>();
+        skippedElements.add(heap.ExtractMax());
+        skippedElements.add(heap.ExtractMax());
+
+        Request servedElements = heap.ExtractMax();
+
+        for (int i = skippedElements.size() - 1; i >= 0; i--) {
+            heap.insert(skippedElements.get(i));
+        }
+
+        check("Bypass served E3", servedElements.id.equals("E3"));
+        check("After reinsert 1st is still E1", heap.ExtractMax().id.equals("E1"));
+        check("After reinsert 2nd is still E2", heap.ExtractMax().id.equals("E2"));
+
+        System.out.println("\nSummary of the tests: " + passedTests + " of them passed, " + failedTests + " of them failed.");
+        if (failedTests > 0) System.exit(1);
+
+
+
     }
 }
