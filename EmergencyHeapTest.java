@@ -58,7 +58,22 @@ public class EmergencyHeapTest {
         check("Mixed urgency, third is E5 (u = 5, arr = 5", heap.ExtractMax().id.equals("E5"));
         check("Mixed urgency, the fourth one is E4 (u = 4, arr = 4", heap.ExtractMax().id.equals("E4"));
         check("Mixed urgency, last one is E1 (u = 2, arr = 1", heap.ExtractMax().id.equals("E1"));
-        
+
+        // 5 - mid-heap removal, (Cancel), siftUp and down tests
+        heap.insert(emergency("E1", "A", 5, 1));
+        heap.insert(emergency("E2", "B", 4, 2));
+        heap.insert(emergency("E3", "C", 3, 3));
+        heap.insert(emergency("E4", "D", 2, 4));
+        heap.insert(emergency("E5", "E", 1, 5));
+        heap.insert(emergency("E6", "F", 3, 6));
+
+        check("Remove middle element E3 returns true", heap.remove("E3"));
+        check("Remove missing element returns false", !heap.remove("E99"));
+        check("After mid-remove 1st is E1", heap.ExtractMax().id.equals("E1"));
+        check("After mid-remove 2nd is E2", heap.ExtractMax().id.equals("E2"));
+        check("After mid-remove 3rd is E6", heap.ExtractMax().id.equals("E6"));
+        check("After mid-remove 4th is E4", heap.ExtractMax().id.equals("E4"));
+        check("After mid-remove 5th is E5", heap.ExtractMax().id.equals("E5"));
 
     }
 }
