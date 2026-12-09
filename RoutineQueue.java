@@ -7,9 +7,10 @@ public class RoutineQueue {
             front=x;
             rear=x;
         }
-        else{ //O(n) rn but could be O(1)?? idk come back here later
-            rear=rear.next;
-            rear=x;
+        else{ 
+            rear.next = x;
+            rear = x;
+
         }
     }
 
