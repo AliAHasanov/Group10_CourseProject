@@ -8,10 +8,11 @@ public class BST{
         }
         else{
             while(current!=null){
-                if(current.packageData.packageID==x.packageData.packageID){
+                int cmp=current.packageData.packageID.compareTo(x.packageData.packageID);
+                if(current.packageData.packageID.equals(x.packageData.packageID)){
                     return;
                 }
-                else if(current.packageData.packageID>x.packageData.packageID){
+                else if(cmp>0){
                     if(current.left==null){
                         current.left=x;
                         return;
@@ -20,7 +21,7 @@ public class BST{
                         current=current.left;
                     }
                 }
-                else if(current.packageData.packageID<x.packageData.packageID){
+                else if(cmp<0){
                     if(current.right==null){
                         current.right=x;
                         return;
@@ -33,13 +34,14 @@ public class BST{
         }
     }
 
-    Node find(int packageID){
+    Node find(String packageID){
         Node current=root;
         while(current!=null){
-            if(current.packageData.packageID==packageID){
+            int cmp=current.packageData.packageID.compareTo(packageID);
+            if(current.packageData.packageID.equals(packageID)){
                 return current;
             }
-            else if(current.packageData.packageID>packageID){
+            else if(cmp>0){
                 if(current.left!=null){
                     current=current.left;
                 }
@@ -47,7 +49,7 @@ public class BST{
                     return null;
                 }
             }
-            else if(current.packageData.packageID<packageID){
+            else if(cmp<0){
                 if(current.right!=null){
                     current=current.right;
                 }
@@ -59,12 +61,13 @@ public class BST{
         return null;
     }
 
-    void delete(int packageID){
+    void delete(String packageID){
         Node current=root;
         Node parent=null;
 
         while(current!=null){
-            if(packageID<current.packageData.packageID){ //traversal from here
+            int cmp=current.packageData.packageID.compareTo(packageID);
+            if(cmp>0){ //traversal from here
                 if(current.left!=null){
                     parent=current;
                     current=current.left;
@@ -73,7 +76,7 @@ public class BST{
                     return;
                 }
             }
-            else if(packageID>current.packageData.packageID){
+            else if(cmp<0){
                 if(current.right!=null){
                     parent=current;
                     current=current.right;
