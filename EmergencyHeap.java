@@ -84,7 +84,7 @@ public class EmergencyHeap {
         siftUp(heap.size() - 1);
     }
 
-    public Request ExtractMax() {
+    public Request extractMax() {
         if (heap.isEmpty()) return null;
         Request top = heap.get(0);
         Request last = heap.remove(heap.size() - 1);
@@ -101,7 +101,7 @@ public class EmergencyHeap {
         int index = -1;
 
         for (int i = 0; i < heap.size(); i++) {
-            if (heap.get(i).equals(targetId)) {
+            if (heap.get(i).id.equals(targetId)) {
                 index = i;
                 break;
             }
