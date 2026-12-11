@@ -1,8 +1,8 @@
 public class Package {
-    int packageID;
-    String destination;
+    public final String packageID;
+    public final String destination;
 
-    public Package(int packageID, String destination){
+    public Package(String packageID, String destination){
         this.packageID=packageID;
         this.destination=destination;
     }
