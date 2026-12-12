@@ -1,33 +1,43 @@
 public class RoutineQueue {
     QNode front;
     QNode rear;
+    int size = 0;
 
-    void enqueue(QNode x){
-        if(front==null){
-            front=x;
-            rear=x;
-        }
-        else{ 
+    int size() { return size; }
+    QNode getFront() { return front; }
+
+    void enqueue(Request request) {
+        if (request == null) return;
+        enqueue(new QNode(request));
+    }
+
+    void enqueue(QNode x) {
+        if (x == null) return;
+        if (front == null) {
+            front = x;
+            rear = x;
+        } else {
             rear.next = x;
             rear = x;
-
         }
+        size++;
     }
 
     QNode dequeue(){
-        QNode target=front;
-        if(front==null){
+        QNode target = front;
+        if(front == null){
             return null;
         }
         else if(front==rear){
             front=null;
             rear=null;
-            return target;
         }
         else{
             front=front.next;
-            return target;
         }
+        target.next = null;
+        size--;
+        return target;
     }
 
     QNode peek(){
@@ -38,6 +48,27 @@ public class RoutineQueue {
             return front;
         }
         
+    }
+
+    boolean remove(String id) {
+        if (id == null || front == null) return false;
+
+        QNode current = front;
+        QNode prev = null;
+
+        while (current != null) {
+            if (id.equals(current.requestData.id)) {
+                if (current == front) front = front.next;
+                else prev.next = current.next;
+                if (current == rear) rear = prev;
+                current.next = null;
+                size--;
+                return true;
+            }
+            prev = current;
+            current = current.next;
+        }
+        return false;
     }
 
     boolean cancel(String id){
