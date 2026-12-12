@@ -85,7 +85,7 @@ public class BST{
                     return;
                 }
             }
-            else if(current.packageData.packageID==packageID){
+            else if(current.packageData.packageID.equals(packageID)){
                 if(current==root){
                     if(root.left==null && root.right==null) { //root with no children
                         root=null;
