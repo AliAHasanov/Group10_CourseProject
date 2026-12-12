@@ -132,13 +132,17 @@ public class Dispatcher {
 
         //2.otherwise earliest-arriving serviceable routine (queue order untouched for skipped ones)
         if (chosen == null) {
-            for (RoutineQueue.Node n = routine.first(); n != null; n = n.next) {
+            int routineCount = routine.size();
+            for (int i = 0; i < routineCount; i++) {
+                QNode node = routine.dequeue();
+                Request request = node.requestData;
                 Vehicle[] vv = new Vehicle[1]; Route[] rr = new Route[1];
-                if (pickVehicle(n.r, vv, rr)) { 
-                    chosen = n.r; bestV = vv[0]; 
-                    bestR = rr[0]; 
-                    routine.remove(chosen.id); 
-                    break; 
+                if (chosen == null && pickVehicle(request, vv, rr)) {
+                    chosen = request;
+                    bestV = vv[0];
+                    bestR = rr[0];
+                } else {
+                    routine.enqueue(request);
                 }
             }
         }
