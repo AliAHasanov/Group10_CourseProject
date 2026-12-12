@@ -18,10 +18,8 @@ public class VehicleList {
         tail = null;
     }
 
-    // (no destructor: Java's garbage collector frees unreachable nodes)
-
     // --- SEARCH
-    // returns true if the value is NOT in the list (same meaning as the C++ version)
+    // returns true if the value is NOT in the list
     public boolean lookUp(int target) {
         Node cur = head;
 
@@ -44,7 +42,7 @@ public class VehicleList {
                 tail.next = newNode;
                 tail = newNode;
             }
-            // else: rejected duplicate, newNode is simply dropped (GC frees it)
+            // else: rejected duplicate
         }
     }
 
@@ -58,7 +56,7 @@ public class VehicleList {
             if (lookUp(data)){ //UNIQUE VALUES
                 newNode.next = head;
                 head = newNode;}
-            // else: rejected duplicate, newNode is simply dropped (GC frees it)
+            // else: rejected duplicate
         }
     }
 
