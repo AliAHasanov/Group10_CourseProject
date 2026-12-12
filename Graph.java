@@ -1,3 +1,5 @@
+import java.util.Arrays;
+
 public class Graph {
     private static class EdgeNode {
         int neighbor; // index of the building at the other end
@@ -8,32 +10,6 @@ public class Graph {
             this.neighbor = neighbor;
             this.weight = weight;
             this.next = next;
-        }
-    }
-
-    public static class RouteResult {
-        public final boolean reachable;// route exists
-        public final int cost;
-        public final String[] path;// building names in order
-
-        RouteResult(boolean reachable, int cost, String[] path) {
-            this.reachable = reachable;
-            this.cost = cost;
-            this.path = path;
-        }
-
-        @Override
-        public String toString() {
-            if (!reachable) {
-                return "UNREACHABLE";
-            }
-            StringBuilder sb = new StringBuilder();
-            for (int i = 0; i < path.length; i++) {
-                if (i > 0) sb.append("-");
-                sb.append(path[i]);
-            }
-            sb.append(" (cost ").append(cost).append(")");
-            return sb.toString();
         }
     }
     //--GRAPH DATA
@@ -59,7 +35,7 @@ public class Graph {
         return -1;
     }
 
-    public boolean hasBuilding(String name) {
+    public boolean hasVertex(String name) {
         return indexOf(name) != -1;
     }
 
@@ -67,7 +43,7 @@ public class Graph {
         if (name == null || name.isEmpty()) {
             throw new IllegalArgumentException("Building name must not be empty");
         }
-        if (hasBuilding(name)) {
+        if (hasVertex(name)) {
             throw new IllegalArgumentException("Duplicate building: " + name);
         }
         if (buildingCount == names.length) {
@@ -119,7 +95,7 @@ public class Graph {
     }
 
     //---DIJKSTRA
-    public RouteResult shortestPath(String from, String to) {
+    public Route shortestPath(String from, String to) {
         int start = indexOf(from);
         int end = indexOf(to);
         if (start == -1) {
@@ -177,10 +153,10 @@ public class Graph {
 
         // return "unreachable" instead of crashing if there is no route
         if (distance[end] == INFINITY) {
-            return new RouteResult(false, 0, new String[0]);
+            return new Route(false, null, -1);
         }
 
-        return new RouteResult(true, distance[end], buildPath(previous, start, end));
+        return new Route(true, Arrays.asList(buildPath(previous, start, end)), distance[end]);
     }
 
     //BACKWARDS
